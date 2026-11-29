@@ -28,7 +28,7 @@
         cargoLock.lockFile = "${inputs.termflux}/Cargo.lock";
       })
       inputs.unimatrix.packages.${pkgs.stdenv.hostPlatform.system}.unimatrix
-      # inputs.terminaltexteffects.packages.${pkgs.stdenv.hostPlatform.system}.default
+      inputs.terminaltexteffects.packages.${pkgs.stdenv.hostPlatform.system}.default
       pkgs.freerdp
       # inputs.yazi-service.packages.${pkgs.stdenv.hostPlatform.system}.default
 
@@ -50,13 +50,13 @@
         */
         ''
           # Animation: starfield, matrix, fire, external, none
-              
+                  
           animation = "external"
           external_command = "unimatrix -s 96 -a -o -i -l kgnnr -c red"
 
 
           # Animation opacity (0.0 - 1.0)
-          opacity = 0.85
+          opacity = 0.9
 
           # Frames per second
           # fps = 60
