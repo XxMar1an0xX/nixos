@@ -113,7 +113,7 @@
     };
     #NOTE: termflux
     termflux = {
-      url = "github:tndoan/termflux";
+      url = "github:tndoan/termflux?ref=refs/pull/2/head";
       flake = false;
     };
 
@@ -134,8 +134,10 @@
       url = "github:affromero/yazi-ssh.yazi";
       flake = false;
     };
-
     yazi-service.url = "github:aouerf/yazi-service";
+
+    #NOTE: terminaleffects
+    terminaltexteffects.url = "github:ChrisBuilds/terminaltexteffects";
   };
 
   outputs = inputs:

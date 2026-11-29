@@ -52,6 +52,10 @@
       ''
         export GH_TOKEN="$(cat "${config.sops.secrets.github_token.path}")"
       '';
+
+    # nix.extraOptions = ''
+    #   !include ${config.sops.secrets.github_token.path}
+    # '';
     home-manager.users.ruiz.services.syncthing =
       if isLaptop
       then {
