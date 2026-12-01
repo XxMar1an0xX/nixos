@@ -55,6 +55,10 @@
                 # app-id = "librewolf";
                 title = ".*Invidious.*";
               }
+              {
+                app-id = "org.vinegarhq.Sober";
+                # title = ".*Invidious.*";
+              }
             ];
           }
         ];
