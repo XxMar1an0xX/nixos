@@ -22,6 +22,26 @@
             '';
         };
       };
+      # startPlugins = [
+      #   (pkgs.pkgs.vimUtils.buildVimPlugin {
+      #     name = "noctalia-nvim";
+      #     src = inputs.noctalia-nvim;
+      #   })
+      # ];
+      # luaConfigRC.noctalia =
+      #   /*
+      #   lua
+      #   */
+      #   ''
+      #     require("noctalia").setup({
+      #             -- palette_path = vim.fn.expand("~/.config/noctalia/colors.json"),
+      #             auto_reload = true,
+      #             transparent = false,
+      #             terminal_colors = true,
+      #     })
+      #
+      #     vim.cmd.colorscheme("noctalia")
+      #   '';
 
       comments = {
         comment-nvim.enable = true;

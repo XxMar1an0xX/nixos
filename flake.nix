@@ -138,6 +138,17 @@
 
     #NOTE: terminaleffects
     terminaltexteffects.url = "github:ChrisBuilds/terminaltexteffects";
+
+    #NOTE: vimPlugins not packaged in nixos
+    noctalia-nvim = {
+      url = "github:keremimo/noctalia.nvim";
+      flake = false;
+    };
+
+    arduino-nvim = {
+      url = "github:yuukiflow/Arduino-Nvim";
+      flake = false;
+    };
   };
 
   outputs = inputs:

@@ -64,6 +64,22 @@
         "type": "github"
       }
     },
+    "arduino-nvim": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1793117850,
+        "narHash": "sha256-c3y7zewa99d0UCj95aXNT679t4x9hnrwEA9Xy+Hmmic=",
+        "owner": "yuukiflow",
+        "repo": "Arduino-Nvim",
+        "rev": "af00ff33480942333832f1af7cbc37ec81e1e6fd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "yuukiflow",
+        "repo": "Arduino-Nvim",
+        "type": "github"
+      }
+    },
     "base16": {
       "inputs": {
         "fromYaml": "fromYaml"
@@ -1467,6 +1483,22 @@
         "type": "github"
       }
     },
+    "noctalia-nvim": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1779610350,
+        "narHash": "sha256-dUopp8dhtiwP+azDS5o9ISY+AcmTl3a6/YWSBkiF/Gs=",
+        "owner": "keremimo",
+        "repo": "noctalia.nvim",
+        "rev": "2d8d2519b8088817ddc45b644ffaf5052acdadfb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "keremimo",
+        "repo": "noctalia.nvim",
+        "type": "github"
+      }
+    },
     "noctalia-official-plugins": {
       "flake": false,
       "locked": {
@@ -1554,6 +1586,7 @@
       "inputs": {
         "arduino-index": "arduino-index",
         "arduino-nix": "arduino-nix",
+        "arduino-nvim": "arduino-nvim",
         "devenv": "devenv",
         "disko": "disko",
         "firefox-addons": "firefox-addons",
@@ -1572,6 +1605,7 @@
         "nixpkgs-droid": "nixpkgs-droid",
         "noctalia": "noctalia",
         "noctalia-community-plugins": "noctalia-community-plugins",
+        "noctalia-nvim": "noctalia-nvim",
         "noctalia-official-plugins": "noctalia-official-plugins",
         "nvf": "nvf",
         "rust-overlay": "rust-overlay_2",
