@@ -15,8 +15,8 @@
           port = 3000;
           # Listen only locally if nginx/Caddy will proxy it.
           # Use "0.0.0.0" if you want port 3000 directly accessible.
-          address = "127.0.0.1";
-          domain = "invidiousruiz.duckdns.org";
+          # address = "127.0.0.1";
+          # domain = "invidiousruiz.duckdns.org";
           database.createLocally = true;
           settings = {
             # https_only = true;
@@ -33,7 +33,7 @@
             check_tables = true;
             invidious_companion = [
               {
-                private_url = "http://127.0.0.1:8282/companion";
+                private_url = "http://192.168.100.2:8282/companion";
               }
             ];
             #TODO: seria mejor hacerlo sops dependiente
@@ -50,12 +50,20 @@
 
         virtualisation.oci-containers.containers.invidious-companion = {
           image = "quay.io/invidious/invidious-companion:latest";
-          # imageFile = {};
+          imageFile =
+            pkgs.dockerTools.pullImage
+            {
+              imageName = "quay.io/invidious/invidious-companion";
+              imageDigest = "sha256:1af9181595a226338ee3133cce04b34af4fd6491de12928496ec4df3067a181a";
+              hash = "sha256-/A5ByE9XmDfOpwMxumNZ7Ry0jd9zjV5+DqlH8yx7e0M=";
+              finalImageName = "quay.io/invidious/invidious-companion";
+              finalImageTag = "latest";
+            };
 
           environment = {
             #TODO: seria mejor hacerlo sops dependiente
             SERVER_SECRET_KEY = "pee5Iupahneithij";
-            HOST = "127.0.0.1";
+            HOST = "192.168.100.2";
             PORT = "8282";
           };
 
@@ -70,11 +78,26 @@
             "companioncache:/var/tmp/youtubei.js:rw"
           ];
         };
+        networking.firewall.allowedTCPPorts = [3000];
+        system.stateVersion = "25.11";
       };
       autoStart = true;
       privateNetwork = true;
-      hostAddress = "10.100.0.1";
-      localAddress = "10.100.0.2";
+      restartIfChanged = true;
+      hostAddress = "192.168.100.1";
+      localAddress = "192.168.100.2";
+      extraFlags = [
+        "--system-call-filter=bpf"
+      ];
+    };
+    networking.nat = {
+      enable = true;
+
+      internalInterfaces = [
+        "ve-+"
+      ];
+
+      externalInterface = "eno1";
     };
     #NOTE: ES MUY IMPORTANTE MANTENER ACTUALIZADO INVIDIOUS POR MEDIO DE FLAKES UPDATE
     #http://127.0.0.1:3000

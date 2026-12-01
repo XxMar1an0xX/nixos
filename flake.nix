@@ -149,6 +149,7 @@
       url = "github:yuukiflow/Arduino-Nvim";
       flake = false;
     };
+    #NOTE: invidious companion image
   };
 
   outputs = inputs:
