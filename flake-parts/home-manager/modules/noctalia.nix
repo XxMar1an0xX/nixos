@@ -362,6 +362,8 @@
           source = lib.mkForce "wallpaper";
           wallpaper_scheme = "m3-tonal-spot";
           sync_color_scheme = true;
+          shell_mode = "follow";
+
           # terminal_colors = "palette";
 
           templates = {
@@ -370,9 +372,10 @@
 
             # Enable the templates you want.
             builtin_ids = [
-              "gtk"
+              "gtk3"
+              "gtk4"
+              "qt"
               "niri"
-              # "qt6ct"
               "kitty"
             ];
 

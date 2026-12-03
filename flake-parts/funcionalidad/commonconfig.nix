@@ -24,6 +24,8 @@
         yazi
         xdg-terminal-exec
         exiftool
+        adw-gtk3
+        qt6Packages.qt6ct
       ]
       ++ [
         inputs.yazi-service.packages.${pkgs.stdenv.hostPlatform.system}.default

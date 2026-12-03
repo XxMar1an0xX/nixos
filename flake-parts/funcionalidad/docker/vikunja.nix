@@ -18,7 +18,6 @@
       port = 3456;
       frontendHostname = "taskyruiz.duckdns.org";
       database.type = "sqlite";
-
       settings = {
         service = {
           service = {
