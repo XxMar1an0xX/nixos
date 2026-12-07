@@ -143,6 +143,7 @@
 
     virtualisation.oci-containers.containers.invidious-companion = {
       image = "quay.io/invidious/invidious-companion:latest";
+      pull = "always";
       # imageFile = {};
 
       environment = {

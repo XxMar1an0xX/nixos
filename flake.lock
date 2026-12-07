@@ -148,6 +148,22 @@
         "type": "github"
       }
     },
+    "compress": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1793669509,
+        "narHash": "sha256-xSEd5VlcWwOSFELTn41lZVEptxe6cUSuCorJ62Sp9dY=",
+        "owner": "greyxp1",
+        "repo": "compress.yazi",
+        "rev": "99d68f36ca69a4355eec524c1937ee64cc260ea5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "greyxp1",
+        "repo": "compress.yazi",
+        "type": "github"
+      }
+    },
     "crate2nix": {
       "flake": false,
       "locked": {
@@ -1587,6 +1603,7 @@
         "arduino-index": "arduino-index",
         "arduino-nix": "arduino-nix",
         "arduino-nvim": "arduino-nvim",
+        "compress": "compress",
         "devenv": "devenv",
         "disko": "disko",
         "firefox-addons": "firefox-addons",

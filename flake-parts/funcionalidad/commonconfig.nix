@@ -266,10 +266,15 @@
 
         config = {
           niri = {
-            # default = [
-            #   "gtk"
-            # ];
+            default = [
+              "gnome"
+              "gtk"
+            ];
             "org.freedesktop.impl.portal.FileChooser" = lib.mkForce ["termfilechooser"];
+            "org.freedesktop.impl.portal.ScreenCast" = lib.mkForce ["gnome"];
+            "org.freedesktop.impl.portal.RemoteDesktop" = lib.mkForce [
+              "virtinput"
+            ];
           };
           common = {
             "org.freedesktop.impl.portal.FileChooser" = "termfilechooser";

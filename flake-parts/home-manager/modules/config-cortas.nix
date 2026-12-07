@@ -20,6 +20,7 @@
           what-size = inputs.what-size;
           lsblk-mount = inputs.lsblk-mount;
           fs-usage = inputs.fs-usage;
+          compress = inputs.compress;
           # yazi-ssh = inputs.yazi-ssh;
         };
         settings = {
@@ -64,6 +65,11 @@
               on = ["g" "r"];
               run = "cd /";
               desc = "go to root";
+            }
+            {
+              on = ["C"];
+              run = "plugin compress";
+              desc = "Compress selected files";
             }
           ];
         };

@@ -135,6 +135,10 @@
       flake = false;
     };
     yazi-service.url = "github:aouerf/yazi-service";
+    compress = {
+      url = "github:greyxp1/compress.yazi";
+      flake = false;
+    };
 
     #NOTE: terminaleffects
     terminaltexteffects.url = "github:ChrisBuilds/terminaltexteffects";
@@ -156,7 +160,7 @@
     inputs.flake-parts.lib.mkFlake {
       inherit inputs;
     }
-    (top @ {...}: {
+    ({...}: {
       imports = [
         inputs.flake-parts.flakeModules.modules
         inputs.home-manager.flakeModules.home-manager
