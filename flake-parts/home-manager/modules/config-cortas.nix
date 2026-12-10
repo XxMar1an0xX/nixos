@@ -105,8 +105,22 @@
       };
       keepassxc = {
         enable = true;
+        autostart = true;
         settings = {
-          Browser.Enabled = true;
+          Browser = {
+            Enabled = true;
+            UpdateBinaryPath = false;
+          };
+          GUI = {
+            ApplicationTheme = "dark";
+            CompactMode = false;
+            # HidePasswords = true;
+            # MinimizeOnClose = true;
+          };
+          Security = {
+            ClearClipboard = true;
+            ClearClipboardTimeout = 15;
+          };
         };
       };
       cava = {
@@ -140,6 +154,7 @@
         };
       };
     };
+    xdg.autostart.enable = true;
     services = {
       clipse = {
         # enable = true;

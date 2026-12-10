@@ -50,7 +50,7 @@
         */
         ''
           # Animation: starfield, matrix, fire, external, none
-              
+                  
           animation = "external"
           external_command = "unimatrix -s 96 -a -o -i -l kgnnr -c red"
 
