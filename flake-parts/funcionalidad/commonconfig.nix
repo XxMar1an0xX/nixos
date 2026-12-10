@@ -151,7 +151,10 @@
 
     hardware.sane = {
       enable = true;
-      extraBackends = [pkgs.sane-airscan];
+      extraBackends = with pkgs; [
+        sane-airscan
+        hplipWithPlugin
+      ];
     };
 
     #NOTE: no me acuerdo que hacia avahi...
