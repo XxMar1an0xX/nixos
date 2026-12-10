@@ -26,6 +26,9 @@
         exiftool
         adw-gtk3
         qt6Packages.qt6ct
+
+        sane-backends
+        simple-scan
       ]
       ++ [
         inputs.yazi-service.packages.${pkgs.stdenv.hostPlatform.system}.default
@@ -146,6 +149,11 @@
       ];
     };
 
+    hardware.sane = {
+      enable = true;
+      extraBackends = [pkgs.sane-airscan];
+    };
+
     #NOTE: no me acuerdo que hacia avahi...
     services.avahi = {
       enable = true;
@@ -183,7 +191,7 @@
     users.users.ruiz = {
       isNormalUser = true;
       description = "ruiz";
-      extraGroups = ["networkmanager" "wheel" "tty" "dialout" "adbusers"];
+      extraGroups = ["networkmanager" "wheel" "tty" "dialout" "adbusers" "scanner" "lp"];
       hashedPassword = "$y$j9T$130s2ATsRL5ixDudKitBG/$bqE8TWji9UmfWrZgX/791zqONEFPu7ivzPS/PmjN0j7";
       #NOTE: nunca olvidar password
     };
