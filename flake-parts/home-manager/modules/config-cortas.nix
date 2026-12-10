@@ -105,7 +105,7 @@
       };
       keepassxc = {
         enable = true;
-        autostart = true;
+        # autostart = true;
         settings = {
           Browser = {
             Enabled = true;
