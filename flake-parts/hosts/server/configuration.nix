@@ -31,6 +31,11 @@
         tree
       ];
     };
+    services.xserver.xkb = {
+      layout = "latam";
+      # variant = "";
+      model = "microsoftinet";
+    };
 
     system.stateVersion = "26.05"; # Did you read the comment?
 
