@@ -8,10 +8,19 @@
     pkgs,
     ...
   }: {
+    home.packages = with pkgs; [poppler-utils];
     programs = {
       yazi = {
         enable = true;
         shellWrapperName = "y";
+        theme = {
+          indicator = {
+            padding = {
+              open = "";
+              close = "";
+            };
+          };
+        };
         plugins = {
           # mount = pkgs.yaziPlugins.mount;
           jump-to-char = pkgs.yaziPlugins.jump-to-char;
@@ -21,6 +30,11 @@
           lsblk-mount = inputs.lsblk-mount;
           fs-usage = inputs.fs-usage;
           compress = inputs.compress;
+
+          # duckdb = pkgs.yaziPlugins.duckdb;
+          relative-motions = inputs.relative-motions;
+          # office = inputs.office;
+
           # yazi-ssh = inputs.yazi-ssh;
         };
         settings = {
@@ -31,6 +45,94 @@
             sort_reverse = true;
             sort_dir_first = true;
             show_hidden = true;
+          };
+          plugin = {
+            prepend_previewers = [
+              # # Office Documents
+              # {
+              #   mime = "application/openxmlformats-officedocument.*";
+              #   run = "office";
+              # }
+              # {
+              #   mime = "application/oasis.opendocument.*";
+              #   run = "office";
+              # }
+              # {
+              #   mime = "application/ms-*";
+              #   run = "office";
+              # }
+              # {
+              #   mime = "application/msword";
+              #   run = "office";
+              # }
+              # {
+              #   url = "*.docx";
+              #   run = "office";
+              # }
+              # {
+              #   url = "*.csv";
+              #   run = "duckdb";
+              # }
+              # {
+              #   url = "*.tsv";
+              #   run = "duckdb";
+              # }
+              # {
+              #   url = "*.json";
+              #   run = "duckdb";
+              # }
+              # {
+              #   url = "*.parquet";
+              #   run = "duckdb";
+              # }
+              # {
+              #   url = "*.xlsx";
+              #   run = "duckdb";
+              # }
+              # {
+              #   url = "*.duckdb";
+              #   run = "duckdb";
+              # }
+            ];
+
+            prepend_preloaders = [
+              # # Office Documents
+              # {
+              #   mime = "application/openxmlformats-officedocument.*";
+              #   run = "office";
+              # }
+              # {
+              #   mime = "application/oasis.opendocument.*";
+              #   run = "office";
+              # }
+              # {
+              #   mime = "application/ms-*";
+              #   run = "office";
+              # }
+              # {
+              #   mime = "application/msword";
+              #   run = "office";
+              # }
+              # {
+              #   url = "*.docx";
+              #   run = "office";
+              # }
+              # {
+              #   url = "*.csv";
+              #   run = "duckdb";
+              #   multi = false;
+              # }
+              # {
+              #   url = "*.tsv";
+              #   run = "duckdb";
+              #   multi = false;
+              # }
+              # {
+              #   url = "*.xlsx";
+              #   run = "duckdb";
+              #   multi = false;
+              # }
+            ];
           };
         };
         keymap.mgr = {
@@ -71,6 +173,31 @@
               run = "plugin compress";
               desc = "Compress selected files";
             }
+            {
+              on = "H";
+              run = "plugin duckdb -1";
+              desc = "Scroll one column to the left";
+            }
+            {
+              on = "L";
+              run = "plugin duckdb +1";
+              desc = "Scroll one column to the right";
+            }
+            {
+              on = ["g" "o"];
+              run = "plugin duckdb -open";
+              desc = "open with duckdb";
+            }
+            {
+              on = ["g" "u"];
+              run = "plugin duckdb -ui";
+              desc = "open with duckdb ui";
+            }
+            {
+              on = ["u"];
+              run = "plugin relative-motions";
+              desc = "Trigger a new relative motion";
+            }
           ];
         };
         initLua =
@@ -87,6 +214,10 @@
                     format = "both",
                     bar = true,
                     warning_threshold = -1,
+            })
+            require("relative-motions"):setup({
+                    show_numbers = "relative_absolute",
+                    show_motion = true,
             })
           '';
       };

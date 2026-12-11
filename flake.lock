@@ -1576,6 +1576,22 @@
         "type": "github"
       }
     },
+    "office": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1758343470,
+        "narHash": "sha256-QFto48D+Z8qHl7LHoDDprvr5mIJY8E7j37cUpRjKdNk=",
+        "owner": "macydnah",
+        "repo": "office.yazi",
+        "rev": "41ebef8be9dded98b5179e8af65be71b30a1ac4d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "macydnah",
+        "repo": "office.yazi",
+        "type": "github"
+      }
+    },
     "pre-commit-hooks": {
       "inputs": {
         "flake-compat": "flake-compat_2",
@@ -1595,6 +1611,22 @@
       "original": {
         "owner": "cachix",
         "repo": "git-hooks.nix",
+        "type": "github"
+      }
+    },
+    "relative-motions": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1775404298,
+        "narHash": "sha256-lyzwbs1u4qXuIamE31QAD6e22RPJxROs7Q/tuTkz12Q=",
+        "owner": "Jormala",
+        "repo": "relative-motions.yazi",
+        "rev": "d4f2003b90a6129847e17107df76ba43091c7755",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Jormala",
+        "repo": "relative-motions.yazi",
         "type": "github"
       }
     },
@@ -1625,6 +1657,8 @@
         "noctalia-nvim": "noctalia-nvim",
         "noctalia-official-plugins": "noctalia-official-plugins",
         "nvf": "nvf",
+        "office": "office",
+        "relative-motions": "relative-motions",
         "rust-overlay": "rust-overlay_2",
         "silentSDDM": "silentSDDM",
         "sops-nix": "sops-nix",

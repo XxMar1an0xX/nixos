@@ -139,6 +139,19 @@
       url = "github:greyxp1/compress.yazi";
       flake = false;
     };
+    relative-motions = {
+      url = "github:Jormala/relative-motions.yazi";
+      flake = false;
+    };
+    #NOTE: 3d preview yazi does not work
+    # f3d-preview = {
+    #   url = "github:ruudjhuu/f3d-preview.yazi";
+    #   flake = false;
+    # };
+    office = {
+      url = "github:macydnah/office.yazi";
+      flake = false;
+    };
 
     #NOTE: terminaleffects
     terminaltexteffects.url = "github:ChrisBuilds/terminaltexteffects";
