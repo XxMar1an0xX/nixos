@@ -30,6 +30,26 @@
       networkmanager = {
         enable = true;
         wifi.powersave = true;
+        ensureProfiles.profiles = {
+          "wifi-to-ethernet" = {
+            connection = {
+              id = "wifi-to-ethernet";
+              type = "ethernet";
+              interface-name = "enp0s31f6";
+              autoconnect = true;
+            };
+
+            ethernet = {};
+
+            ipv4 = {
+              method = "shared";
+            };
+
+            ipv6 = {
+              method = "disabled";
+            };
+          };
+        };
         unmanaged = ["*-foo-bar"];
       };
       #NOTE: wifi
