@@ -19,8 +19,8 @@
     services.openssh = {
       enable = true;
       openFirewall = true;
-      settings = {
-      };
+      # settings = {
+      # };
     };
     #NOTE: usuario
     users.users.ruiz = {
