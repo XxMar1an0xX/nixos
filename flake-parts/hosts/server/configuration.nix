@@ -37,13 +37,18 @@
       model = "microsoftinet";
     };
 
-    boot.loader.grub = {
-      enable = true; #NOTE: si falla algo en boot bien que es aqui
-      # double-minegrub-theme = {enable = true;};
+    boot.loader = {
+      efi = {
+        canTouchEfiVariables = true;
+      };
+      grub = {
+        enable = true; #NOTE: si falla algo en boot bien que es aqui
+        # double-minegrub-theme = {enable = true;};
 
-      efiSupport = true;
-      useOSProber = true;
-      device = "nodev";
+        efiSupport = true;
+        useOSProber = true;
+        device = "nodev";
+      };
     };
 
     system.stateVersion = "26.05"; # Did you read the comment?
