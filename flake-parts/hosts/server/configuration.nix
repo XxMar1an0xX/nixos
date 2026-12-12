@@ -38,8 +38,12 @@
     };
 
     boot.loader.grub = {
-      enable = true;
-      device = "/dev/sda";
+      enable = true; #NOTE: si falla algo en boot bien que es aqui
+      double-minegrub-theme = {enable = true;};
+
+      efiSupport = true;
+      useOSProber = true;
+      device = "nodev";
     };
 
     system.stateVersion = "26.05"; # Did you read the comment?
