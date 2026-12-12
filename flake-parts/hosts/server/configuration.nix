@@ -37,6 +37,11 @@
       model = "microsoftinet";
     };
 
+    boot.loader.grub = {
+      enable = true;
+      device = "/dev/disk/by-uuid/4a521f1d-939f-4d5d-8b3c-77ec9af0e1d6";
+    };
+
     system.stateVersion = "26.05"; # Did you read the comment?
 
     #NOTE: reemplazo por hardware nix
