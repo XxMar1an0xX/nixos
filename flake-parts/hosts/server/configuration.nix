@@ -39,7 +39,7 @@
 
     boot.loader.grub = {
       enable = true;
-      device = "/dev/disk/by-id/ata-ST500LT012-1DG142_WBYAEX1H";
+      device = "/dev/sda";
     };
 
     system.stateVersion = "26.05"; # Did you read the comment?
