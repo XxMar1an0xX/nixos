@@ -37,7 +37,7 @@
     };
     security.sudo.wheelNeedsPassword = true;
     services.xserver.enable = false;
-    networking.useDHCP = true;
+    # networking.useDHCP = true;
     services.displayManager.enable = false;
 
     # Boot without graphical target
