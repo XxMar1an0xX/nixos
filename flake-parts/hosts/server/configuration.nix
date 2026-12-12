@@ -20,9 +20,9 @@
       enable = true;
       openFirewall = true;
       settings = {
-        PasswordAuthentication = false;
+        PasswordAuthentication = true;
         KbdInteractiveAuthentication = false;
-        PermitRootLogin = "no";
+        # PermitRootLogin = "no";
         AllowUsers = ["ruiz"];
       };
     };
