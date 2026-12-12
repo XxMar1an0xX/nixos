@@ -8,7 +8,7 @@
     disko.devices.disk.main = {
       type = "disk";
       #NOTE: esto es MUY sensitivo a cualquier cambio en el disco, cambiar con cuidado
-      device = "/dev/disk/by-uuid/4a521f1d-939f-4d5d-8b3c-77ec9af0e1d6";
+      device = "/dev/disk/by-id/ata-ST500LT012-1DG142_WBYAEX1H";
 
       content = {
         type = "gpt";
