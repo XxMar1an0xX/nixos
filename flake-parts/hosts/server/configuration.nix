@@ -19,8 +19,12 @@
     services.openssh = {
       enable = true;
       openFirewall = true;
-      # settings = {
-      # };
+      settings = {
+        PasswordAuthentication = false;
+        KbdInteractiveAuthentication = false;
+        PermitRootLogin = "no";
+        AllowUsers = ["ruiz"];
+      };
     };
     #NOTE: usuario
     users.users.ruiz = {
@@ -31,25 +35,42 @@
         tree
       ];
     };
+    security.sudo.wheelNeedsPassword = true;
+    services.xserver.enable = false;
+    networking.useDHCP = true;
+    services.displayManager.enable = false;
+
+    # Boot without graphical target
+    systemd.defaultUnit = "multi-user.target";
+
+    boot.kernelParams = [
+      "console=tty0"
+      "console=ttyS0,115200n8"
+    ];
+
+    systemd.services."serial-getty@ttyS0".enable = true;
     services.xserver.xkb = {
       layout = "latam";
       # variant = "";
       model = "microsoftinet";
     };
 
-    boot.loader = {
-      efi = {
-        canTouchEfiVariables = true;
-      };
-      grub = {
-        enable = true; #NOTE: si falla algo en boot bien que es aqui
-        # double-minegrub-theme = {enable = true;};
-
-        efiSupport = true;
-        useOSProber = true;
-        device = "nodev";
-      };
-    };
+    boot.loader.systemd-boot.enable = true;
+    boot.loader.efi.canTouchEfiVariables = true;
+    boot.loader.timeout = 0;
+    # boot.loader = {
+    #   efi = {
+    #     canTouchEfiVariables = true;
+    #   };
+    #   grub = {
+    #     enable = true; #NOTE: si falla algo en boot bien que es aqui
+    #     # double-minegrub-theme = {enable = true;};
+    #
+    #     efiSupport = true;
+    #     useOSProber = true;
+    #     device = "nodev";
+    #   };
+    # };
 
     system.stateVersion = "26.05"; # Did you read the comment?
 
