@@ -11,7 +11,7 @@
   }: {
     environment.systemPackages = with pkgs; [
       yazi
-      vi
+      vim
     ];
 
     networking.networkmanager.enable = true;
