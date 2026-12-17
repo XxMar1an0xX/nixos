@@ -12,6 +12,8 @@
     environment.systemPackages = with pkgs; [
       yazi
       vim
+      htop
+      fastfetch
     ];
 
     networking.networkmanager.enable = true;
@@ -71,6 +73,7 @@
     #     device = "nodev";
     #   };
     # };
+    nix.settings.experimental-features = ["nix-command" "flakes"];
 
     system.stateVersion = "26.05"; # Did you read the comment?
 
