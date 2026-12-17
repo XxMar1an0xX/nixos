@@ -35,6 +35,12 @@
           path = "/var/lib/syncthing/principal/cert.pem";
           owner = "ruiz";
         };
+        "principal/ssh/private" = {
+          # key = "ssh_private_key";
+          owner = "ruiz";
+          # group = "users";
+          mode = "0400";
+        };
         "laptop/syncthing/key" = {
           path = "/var/lib/syncthing/laptop/key.pem";
           owner = "ruiz";
@@ -99,5 +105,15 @@
       box = plantilla-redes "box" "BOX5" "$BOX_PWD";
       casa-eliseo = plantilla-redes "eliseo" "Pelao-5GHz" "$ELISEO_PWD";
     };
+
+    #NOTE: ssh config
+    programs.ssh.extraConfig =
+      if isLaptop
+      then ''''
+      else ''
+        Host *
+          IdentityFile ${config.sops.secrets."principal/ssh/private".path}
+          IdentitiesOnly yes
+      '';
   };
 }

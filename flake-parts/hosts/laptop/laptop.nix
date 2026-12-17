@@ -22,6 +22,8 @@
       self.nixosModules.winapps
       self.nixosModules.sops
       self.nixosModules.commonconfig
+      self.nixosModules.ssh
+
       # self.nixosModules.invidious
       # self.nixosModules.searxng
       # self.nixosModules.caddy

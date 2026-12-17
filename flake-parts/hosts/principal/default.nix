@@ -25,6 +25,7 @@
       # self.nixosModules.rustdesk
       # self.nixosModules.rustdesk-server
       self.nixosModules.waydroid
+      self.nixosModules.ssh
       self.diskoConfigurations.nixos
     ];
     specialArgs = {
