@@ -13,5 +13,8 @@
 
       self.diskoConfigurations.server
     ];
+    specialArgs = {
+      isLaptop = false;
+    };
   };
 }
