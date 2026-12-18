@@ -76,16 +76,17 @@
     # nix.extraOptions = ''
     #   !include ${config.sops.secrets.github_token.path}
     # '';
-    home-manager.users.ruiz.services.syncthing =
-      if isLaptop
-      then {
-        cert = lib.mkForce "/var/lib/syncthing/laptop/cert.pem";
-        key = lib.mkForce "/var/lib/syncthing/laptop/key.pem";
-      }
-      else {
-        cert = "/var/lib/syncthing/principal/cert.pem";
-        key = "/var/lib/syncthing/principal/key.pem";
-      };
+    #TODO:temporally
+    # home-manager.users.ruiz.services.syncthing =
+    #   if isLaptop
+    #   then {
+    #     cert = lib.mkForce "/var/lib/syncthing/laptop/cert.pem";
+    #     key = lib.mkForce "/var/lib/syncthing/laptop/key.pem";
+    #   }
+    #   else {
+    #     cert = "/var/lib/syncthing/principal/cert.pem";
+    #     key = "/var/lib/syncthing/principal/key.pem";
+    #   };
 
     networking.networkmanager.ensureProfiles.environmentFiles = [
       config.sops.secrets."wifi/casa".path
