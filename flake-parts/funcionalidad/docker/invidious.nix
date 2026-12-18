@@ -3,7 +3,11 @@
   inputs,
   ...
 }: {
-  flake.nixosModules.invidious = {pkgs, ...}: {
+  flake.nixosModules.invidious = {
+    pkgs,
+    config,
+    ...
+  }: {
     containers.invidious = {
       config = {
         #NOTE: ES MUY IMPORTANTE MANTENER ACTUALIZADO INVIDIOUS POR MEDIO DE FLAKES UPDATE
@@ -36,10 +40,14 @@
                 private_url = "http://192.168.100.2:8282/companion";
               }
             ];
-            #TODO: seria mejor hacerlo sops dependiente
-            invidious_companion_key = "pee5Iupahneithij";
-            hmac_key = "eec2Eeth2ReiBuukiew2";
+            #NOTE: seria mejor hacerlo sops dependiente
+            # invidious_companion_key = "pee5Iupahneithij";
+            # hmac_key = "eec2Eeth2ReiBuukiew2";
           };
+          #NOTE: no me gusta como queda este la verdad
+          hmacKeyFile = config.sops.secrets."invidious/hmac_key".path or null;
+          extraSettingsFile =
+            config.sops.templates."invidious-extra.json".path or null;
         };
 
         # PostgreSQL is managed declaratively by NixOS.
@@ -61,11 +69,15 @@
             };
 
           environment = {
-            #TODO: seria mejor hacerlo sops dependiente
-            SERVER_SECRET_KEY = "pee5Iupahneithij";
+            #NOTE: seria mejor hacerlo sops dependiente
+            # SERVER_SECRET_KEY = "pee5Iupahneithij";
             HOST = "192.168.100.2";
             PORT = "8282";
           };
+          #NOTE: sigue sin darme buena espina
+          environmentFiles = [
+            (config.sops.templates."invidious-companion.env".path or null)
+          ];
 
           extraOptions = [
             "--network=host"
@@ -101,68 +113,68 @@
     };
     #NOTE: ES MUY IMPORTANTE MANTENER ACTUALIZADO INVIDIOUS POR MEDIO DE FLAKES UPDATE
     #http://127.0.0.1:3000
-    services.invidious = {
-      enable = true;
-      package = pkgs.invidious;
-      # Same externally visible port as your Docker setup.
-      port = 3000;
-      # Listen only locally if nginx/Caddy will proxy it.
-      # Use "0.0.0.0" if you want port 3000 directly accessible.
-      address = "127.0.0.1";
-      domain = "invidiousruiz.duckdns.org";
-      database.createLocally = true;
-      settings = {
-        # https_only = true;
-        external_port = 443;
-        db = {
-          dbname = "invidious";
-          user = "invidious";
-        };
-        default_user_preferences = {
-          "quality" = "dash";
-          "quality_dash" = "1080p";
-          "locale" = "es";
-        };
-        check_tables = true;
-        invidious_companion = [
-          {
-            private_url = "http://127.0.0.1:8282/companion";
-          }
-        ];
-        #TODO: seria mejor hacerlo sops dependiente
-        invidious_companion_key = "pee5Iupahneithij";
-        hmac_key = "eec2Eeth2ReiBuukiew2";
-      };
-    };
+    # services.invidious = {
+    #   enable = true;
+    #   package = pkgs.invidious;
+    #   # Same externally visible port as your Docker setup.
+    #   port = 3000;
+    #   # Listen only locally if nginx/Caddy will proxy it.
+    #   # Use "0.0.0.0" if you want port 3000 directly accessible.
+    #   address = "127.0.0.1";
+    #   domain = "invidiousruiz.duckdns.org";
+    #   database.createLocally = true;
+    #   settings = {
+    #     # https_only = true;
+    #     external_port = 443;
+    #     db = {
+    #       dbname = "invidious";
+    #       user = "invidious";
+    #     };
+    #     default_user_preferences = {
+    #       "quality" = "dash";
+    #       "quality_dash" = "1080p";
+    #       "locale" = "es";
+    #     };
+    #     check_tables = true;
+    #     invidious_companion = [
+    #       {
+    #         private_url = "http://127.0.0.1:8282/companion";
+    #       }
+    #     ];
+    #     #TODO: seria mejor hacerlo sops dependiente
+    #     invidious_companion_key = "pee5Iupahneithij";
+    #     hmac_key = "eec2Eeth2ReiBuukiew2";
+    #   };
+    # };
 
     # PostgreSQL is managed declaratively by NixOS.
-    services.postgresql = {
-      enable = true;
-    };
-    virtualisation.oci-containers.backend = "docker";
-
-    virtualisation.oci-containers.containers.invidious-companion = {
-      image = "quay.io/invidious/invidious-companion:latest";
-      pull = "always";
-      # imageFile = {};
-
-      environment = {
-        #TODO: seria mejor hacerlo sops dependiente
-        SERVER_SECRET_KEY = "pee5Iupahneithij";
-        HOST = "127.0.0.1";
-        PORT = "8282";
-      };
-
-      extraOptions = [
-        "--network=host"
-        "--cap-drop=ALL"
-        "--read-only"
-        "--security-opt=no-new-privileges:true"
-      ];
-
-      volumes = [
-        "companioncache:/var/tmp/youtubei.js:rw"
-      ];
-    };
+    # services.postgresql = {
+    #   enable = true;
+    # };
+    # virtualisation.oci-containers.backend = "docker";
+    #
+    # virtualisation.oci-containers.containers.invidious-companion = {
+    #   image = "quay.io/invidious/invidious-companion:latest";
+    #   pull = "always";
+    #   # imageFile = {};
+    #
+    #   environment = {
+    #     #TODO: seria mejor hacerlo sops dependiente
+    #     SERVER_SECRET_KEY = "pee5Iupahneithij";
+    #     HOST = "127.0.0.1";
+    #     PORT = "8282";
+    #   };
+    #
+    #   extraOptions = [
+    #     "--network=host"
+    #     "--cap-drop=ALL"
+    #     "--read-only"
+    #     "--security-opt=no-new-privileges:true"
+    #   ];
+    #
+    #   volumes = [
+    #     "companioncache:/var/tmp/youtubei.js:rw"
+    #   ];
+    # };
   };
 }

@@ -49,7 +49,21 @@
           path = "/var/lib/syncthing/laptop/cert.pem";
           owner = "ruiz";
         };
+
+        "invidious/hmac_key" = {
+          owner = "ruiz";
+        };
+        "invidious/companion_key" = {
+          owner = "ruiz";
+        };
       };
+      templates."invidious-extra.json".content = builtins.toJSON {
+        invidious_companion_key =
+          config.sops.placeholder."invidious/companion_key";
+      };
+      templates."invidious-companion.env".content = ''
+        SERVER_SECRET_KEY=${config.sops.placeholder."invidious/companion_key"}
+      '';
     };
     programs.bash.shellInit =
       /*
