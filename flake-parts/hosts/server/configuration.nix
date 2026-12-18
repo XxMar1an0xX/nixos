@@ -16,7 +16,10 @@
       fastfetch
     ];
 
-    networking.networkmanager.enable = true;
+    networking = {
+      networkmanager.enable = true;
+      hostName = "server";
+    };
     #NOTE: openssh
     services.openssh = {
       enable = true;
