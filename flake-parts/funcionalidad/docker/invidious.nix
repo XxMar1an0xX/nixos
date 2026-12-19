@@ -113,15 +113,15 @@
       };
     };
     #NOTE: idk if neccesary
-    # networking.nat = {
-    #   enable = true;
-    #
-    #   internalInterfaces = [
-    #     "ve-+"
-    #   ];
-    #
-    #   externalInterface = "eno1";
-    # };
+    networking.nat = {
+      enable = true;
+
+      internalInterfaces = [
+        "ve-+"
+      ];
+
+      externalInterface = "eno1";
+    };
 
     #NOTE: ES MUY IMPORTANTE MANTENER ACTUALIZADO INVIDIOUS POR MEDIO DE FLAKES UPDATE
     #http://127.0.0.1:3000
