@@ -31,7 +31,7 @@
         # '';
         "invidiousruiz.duckdns.org" = {
           extraConfig = ''
-            reverse_proxy 192.168.100.2:3000
+            reverse_proxy 192.168.100.1:3000
           '';
         };
         "searchruiz.duckdns.org" = {

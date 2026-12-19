@@ -9,6 +9,22 @@
     ...
   }: {
     containers.invidious = {
+      forwardPorts = [
+        {
+          protocol = "tcp";
+          hostPort = 3000;
+          containerPort = 3000;
+        }
+      ];
+      autoStart = true;
+      privateNetwork = true;
+      restartIfChanged = true;
+      hostAddress = "192.168.100.1";
+      localAddress = "192.168.100.2";
+      extraFlags = [
+        "--system-call-filter=bpf"
+      ];
+
       config = {
         #NOTE: ES MUY IMPORTANTE MANTENER ACTUALIZADO INVIDIOUS POR MEDIO DE FLAKES UPDATE
         #http://127.0.0.1:3000
@@ -17,6 +33,8 @@
           package = pkgs.invidious;
           # Same externally visible port as your Docker setup.
           port = 3000;
+
+          address = "0.0.0.0";
           # Listen only locally if nginx/Caddy will proxy it.
           # Use "0.0.0.0" if you want port 3000 directly accessible.
           # address = "127.0.0.1";
@@ -37,7 +55,7 @@
             check_tables = true;
             invidious_companion = [
               {
-                private_url = "http://192.168.100.2:8282/companion";
+                private_url = "http://192.168.100.1:8282/companion";
               }
             ];
             #NOTE: seria mejor hacerlo sops dependiente
@@ -71,7 +89,7 @@
           environment = {
             #NOTE: seria mejor hacerlo sops dependiente
             # SERVER_SECRET_KEY = "pee5Iupahneithij";
-            HOST = "192.168.100.2";
+            HOST = "192.168.100.1";
             PORT = "8282";
           };
           #NOTE: sigue sin darme buena espina
@@ -93,24 +111,18 @@
         networking.firewall.allowedTCPPorts = [3000];
         system.stateVersion = "25.11";
       };
-      autoStart = true;
-      privateNetwork = true;
-      restartIfChanged = true;
-      hostAddress = "192.168.100.1";
-      localAddress = "192.168.100.2";
-      extraFlags = [
-        "--system-call-filter=bpf"
-      ];
     };
-    networking.nat = {
-      enable = true;
+    #NOTE: idk if neccesary
+    # networking.nat = {
+    #   enable = true;
+    #
+    #   internalInterfaces = [
+    #     "ve-+"
+    #   ];
+    #
+    #   externalInterface = "eno1";
+    # };
 
-      internalInterfaces = [
-        "ve-+"
-      ];
-
-      externalInterface = "eno1";
-    };
     #NOTE: ES MUY IMPORTANTE MANTENER ACTUALIZADO INVIDIOUS POR MEDIO DE FLAKES UPDATE
     #http://127.0.0.1:3000
     # services.invidious = {
