@@ -55,7 +55,7 @@
             check_tables = true;
             invidious_companion = [
               {
-                private_url = "http://192.168.100.1:8282/companion";
+                private_url = "http://192.168.100.2:8282/companion";
               }
             ];
             #NOTE: seria mejor hacerlo sops dependiente
@@ -89,7 +89,7 @@
           environment = {
             #NOTE: seria mejor hacerlo sops dependiente
             # SERVER_SECRET_KEY = "pee5Iupahneithij";
-            HOST = "192.168.100.1";
+            HOST = "192.168.100.2";
             PORT = "8282";
           };
           #NOTE: sigue sin darme buena espina
@@ -120,7 +120,7 @@
         "ve-+"
       ];
 
-      externalInterface = "eno1";
+      externalInterface = "enp6s0";
     };
 
     #NOTE: ES MUY IMPORTANTE MANTENER ACTUALIZADO INVIDIOUS POR MEDIO DE FLAKES UPDATE
