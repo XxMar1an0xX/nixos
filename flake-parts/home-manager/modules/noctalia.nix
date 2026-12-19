@@ -321,7 +321,8 @@
           enabled = [
             "omertahaoztop/vikunja"
             "rylos/syncthing"
-            "dmopp/nixos-updates"
+            #NOTE: sospecha de que sea este down el que me baja todos los unauthenticated requests github
+            # "dmopp/nixos-updates"
             "andrewdems/printers"
             "0rgl/localsend-plus"
             "salemsayed/niri-active-workspace"
