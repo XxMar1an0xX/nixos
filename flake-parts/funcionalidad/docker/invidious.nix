@@ -31,27 +31,29 @@
           port = 3000;
           database.createLocally = true;
           settings = {
-            # https_only = true;
-            external_port = 443;
-            db = {
-              dbname = "invidious";
-              user = "invidious";
-            };
+            #   # https_only = true;
+            #   external_port = 443;
+            #   db = {
+            #     dbname = "invidious";
+            #     user = "invidious";
+            #   };
             default_user_preferences = {
               "quality" = "dash";
               "quality_dash" = "1080p";
               "locale" = "es";
             };
-            check_tables = true;
-            invidious_companion = [
-              {
-                private_url = "http://10.100.0.2:8282/companion";
-              }
-            ];
-            #NOTE: seria mejor hacerlo sops dependiente
-            # invidious_companion_key = "pee5Iupahneithij";
-            # hmac_key = "eec2Eeth2ReiBuukiew2";
+            #   check_tables = true;
+            #   invidious_companion = [
+            #     {
+            #       private_url = "http://10.100.0.2:8282/companion";
+            #     }
+            #   ];
+            #   #NOTE: seria mejor hacerlo sops dependiente
+            #   # invidious_companion_key = "pee5Iupahneithij";
+            #   # hmac_key = "eec2Eeth2ReiBuukiew2";
           };
+          hmacKeyFile = config.sops.secrets."invidious/hmac_key".path or null;
+          extraSettingsFile = config.sops.templates."invidious-extra.json".path or null;
         };
         networking.firewall.allowedTCPPorts = [3000];
 
