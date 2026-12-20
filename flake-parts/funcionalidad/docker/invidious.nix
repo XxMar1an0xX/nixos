@@ -8,6 +8,17 @@
     config,
     ...
   }: {
+    #NOTE: idk if neccesary
+    networking.nat = {
+      enable = true;
+
+      internalInterfaces = [
+        "ve-+"
+      ];
+
+      externalInterface = "enp6s0";
+    };
+
     containers.invidious = {
       forwardPorts = [
         {
@@ -182,16 +193,6 @@
         # };
         system.stateVersion = "26.05"; # Did you read the comment?
       };
-    };
-    #NOTE: idk if neccesary
-    networking.nat = {
-      enable = true;
-
-      internalInterfaces = [
-        "ve-+"
-      ];
-
-      externalInterface = "enp6s0";
     };
 
     #NOTE: ES MUY IMPORTANTE MANTENER ACTUALIZADO INVIDIOUS POR MEDIO DE FLAKES UPDATE
