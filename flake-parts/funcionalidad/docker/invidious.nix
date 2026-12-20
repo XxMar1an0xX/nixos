@@ -18,6 +18,10 @@
 
       externalInterface = "enp6s0";
     };
+    networking.nameservers = [
+      "1.1.1.1"
+      "8.8.8.8"
+    ];
 
     containers.invidious = {
       forwardPorts = [
