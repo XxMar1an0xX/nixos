@@ -49,8 +49,8 @@
             #   }
             # ];
             #   #NOTE: seria mejor hacerlo sops dependiente
-            # invidious_companion_key = "pee5Iupahneithij";
-            # hmac_key = "eec2Eeth2ReiBuukiew2";
+            invidious_companion_key = "pee5Iupahneithij";
+            hmac_key = "eec2Eeth2ReiBuukiew2";
           };
           # hmacKeyFile = config.sops.secrets."invidious/hmac_key".path or null;
           # extraSettingsFile = config.sops.templates."invidious-extra.json".path or null;
