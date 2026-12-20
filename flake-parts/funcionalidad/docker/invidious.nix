@@ -23,7 +23,7 @@
       "8.8.8.8"
     ];
 
-    containers.invidious = {
+    containers.invidiouss = {
       forwardPorts = [
         {
           protocol = "tcp";
