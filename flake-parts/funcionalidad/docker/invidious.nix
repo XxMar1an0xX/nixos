@@ -26,26 +26,9 @@
       ];
 
       config = {
-        # services.invidious = {
-        #   enable = true;
-        #   port = 3000;
-        #   database.createLocally = true;
-        # };
-        networking.firewall.allowedTCPPorts = [3000];
-
-        # #NOTE: ES MUY IMPORTANTE MANTENER ACTUALIZADO INVIDIOUS POR MEDIO DE FLAKES UPDATE
-        # #http://127.0.0.1:3000
         services.invidious = {
           enable = true;
-          package = pkgs.invidious;
-          # Same externally visible port as your Docker setup.
           port = 3000;
-
-          # address = "0.0.0.0";
-          # Listen only locally if nginx/Caddy will proxy it.
-          # Use "0.0.0.0" if you want port 3000 directly accessible.
-          # address = "127.0.0.1";
-          # domain = "invidiousruiz.duckdns.org";
           database.createLocally = true;
           settings = {
             # https_only = true;
@@ -69,11 +52,50 @@
             # invidious_companion_key = "pee5Iupahneithij";
             # hmac_key = "eec2Eeth2ReiBuukiew2";
           };
-
-          #NOTE: no me gusta como queda este la verdad
-          # hmacKeyFile = config.sops.secrets."invidious/hmac_key".path or null;
-          # extraSettingsFile = config.sops.templates."invidious-extra.json".path or null;
         };
+        networking.firewall.allowedTCPPorts = [3000];
+
+        # #NOTE: ES MUY IMPORTANTE MANTENER ACTUALIZADO INVIDIOUS POR MEDIO DE FLAKES UPDATE
+        # #http://127.0.0.1:3000
+        # services.invidious = {
+        #   enable = true;
+        #   package = pkgs.invidious;
+        #   # Same externally visible port as your Docker setup.
+        #   port = 3000;
+        #
+        #   # address = "0.0.0.0";
+        #   # Listen only locally if nginx/Caddy will proxy it.
+        #   # Use "0.0.0.0" if you want port 3000 directly accessible.
+        #   # address = "127.0.0.1";
+        #   # domain = "invidiousruiz.duckdns.org";
+        #   database.createLocally = true;
+        #   settings = {
+        #     # https_only = true;
+        #     external_port = 443;
+        #     db = {
+        #       dbname = "invidious";
+        #       user = "invidious";
+        #     };
+        #     default_user_preferences = {
+        #       "quality" = "dash";
+        #       "quality_dash" = "1080p";
+        #       "locale" = "es";
+        #     };
+        #     check_tables = true;
+        #     invidious_companion = [
+        #       {
+        #         private_url = "http://10.100.0.2:8282/companion";
+        #       }
+        #     ];
+        #     #NOTE: seria mejor hacerlo sops dependiente
+        #     # invidious_companion_key = "pee5Iupahneithij";
+        #     # hmac_key = "eec2Eeth2ReiBuukiew2";
+        #   };
+        #   #NOTE: no me gusta como queda este la verdad
+        #   hmacKeyFile = config.sops.secrets."invidious/hmac_key".path or null;
+        #   extraSettingsFile =
+        #     config.sops.templates."invidious-extra.json".path or null;
+        # };
         #
         # # PostgreSQL is managed declaratively by NixOS.
         # services.postgresql = {
