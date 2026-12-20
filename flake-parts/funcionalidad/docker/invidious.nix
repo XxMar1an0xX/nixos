@@ -42,12 +42,12 @@
               "quality_dash" = "1080p";
               "locale" = "es";
             };
-            #   check_tables = true;
-            # invidious_companion = [
-            #   {
-            #     private_url = "http://10.100.0.2:8282/companion";
-            #   }
-            # ];
+            check_tables = true;
+            invidious_companion = [
+              {
+                private_url = "http://10.100.0.2:8282/companion";
+              }
+            ];
             #   #NOTE: seria mejor hacerlo sops dependiente
             invidious_companion_key = "pee5Iupahneithij";
             hmac_key = "eec2Eeth2ReiBuukiew2";
