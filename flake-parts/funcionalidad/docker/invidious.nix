@@ -75,7 +75,7 @@
 
           environment = {
             #NOTE: seria mejor hacerlo sops dependiente
-            # SERVER_SECRET_KEY = "pee5Iupahneithij";
+            SERVER_SECRET_KEY = "pee5Iupahneithij";
             HOST = "10.100.0.2";
             PORT = "8282";
           };
