@@ -32,7 +32,7 @@
           database.createLocally = true;
           settings = {
             #   # https_only = true;
-            #   external_port = 443;
+            external_port = 443;
             #   db = {
             #     dbname = "invidious";
             #     user = "invidious";
@@ -52,8 +52,8 @@
             #   # invidious_companion_key = "pee5Iupahneithij";
             #   # hmac_key = "eec2Eeth2ReiBuukiew2";
           };
-          hmacKeyFile = config.sops.secrets."invidious/hmac_key".path or null;
-          extraSettingsFile = config.sops.templates."invidious-extra.json".path or null;
+          # hmacKeyFile = config.sops.secrets."invidious/hmac_key".path or null;
+          # extraSettingsFile = config.sops.templates."invidious-extra.json".path or null;
         };
         # PostgreSQL is managed declaratively by NixOS.
         services.postgresql = {
