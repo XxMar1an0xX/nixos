@@ -4,8 +4,7 @@
   ...
 }: {
   flake.nixosModules.caddy = {pkgs, ...}: {
-    #NOTE: porfavor revisa bien las regras de "port forwarding" o equivalente en el router
-    # perdi 2 dias de mi vida porque puse 433 en vez de 443
+    #NOTE: porfavor revisa bien las regras de "port forwarding" o equivalente en el router perdi 2 dias de mi vida porque puse 433 en vez de 443
     networking.firewall = {
       allowedTCPPorts = [
         80
@@ -31,7 +30,7 @@
         # '';
         "invidiousruiz.duckdns.org" = {
           extraConfig = ''
-            reverse_proxy 192.168.100.1:3000
+            reverse_proxy 10.100.0.2:3000
           '';
         };
         "searchruiz.duckdns.org" = {
