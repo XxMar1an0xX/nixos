@@ -69,10 +69,10 @@
             # invidious_companion_key = "pee5Iupahneithij";
             # hmac_key = "eec2Eeth2ReiBuukiew2";
           };
+
           #NOTE: no me gusta como queda este la verdad
-          hmacKeyFile = config.sops.secrets."invidious/hmac_key".path or null;
-          extraSettingsFile =
-            config.sops.templates."invidious-extra.json".path or null;
+          # hmacKeyFile = config.sops.secrets."invidious/hmac_key".path or null;
+          # extraSettingsFile = config.sops.templates."invidious-extra.json".path or null;
         };
         #
         # # PostgreSQL is managed declaratively by NixOS.
