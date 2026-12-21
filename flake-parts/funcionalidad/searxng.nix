@@ -78,7 +78,8 @@
             };
           };
         };
-        networking.firewall.allowedTCPPorts = [3000];
+        networking.firewall.allowedTCPPorts = [5050];
+        system.stateVersion = "26.11";
       };
     };
   };
