@@ -44,6 +44,7 @@
         services.invidious = {
           enable = true;
           port = 3000;
+          domain = "invidiousruiz.duckdns.org";
           database.createLocally = true;
           settings = {
             #   # https_only = true;
