@@ -8,7 +8,7 @@
     config,
     ...
   }: {
-    containers.invidiouss = {
+    containers.invidious = {
       forwardPorts = [
         {
           protocol = "tcp";
