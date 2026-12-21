@@ -16,10 +16,10 @@
       self.nixosModules.winapps
       self.nixosModules.sops
       self.nixosModules.commonconfig
-      self.nixosModules.invidious
-      self.nixosModules.searxng
-      self.nixosModules.caddy
-      self.nixosModules.vikunja
+      # self.nixosModules.invidious
+      # self.nixosModules.searxng
+      # self.nixosModules.caddy
+      # self.nixosModules.vikunja
       #NOTE: no estoy logrando hacer andar rustdesk en wayland
       #Sway tampoco anda, hyprland no comprobado
       # self.nixosModules.rustdesk

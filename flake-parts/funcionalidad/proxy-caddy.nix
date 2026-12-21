@@ -35,7 +35,7 @@
         };
         "searchruiz.duckdns.org" = {
           extraConfig = ''
-            reverse_proxy 127.0.0.1:5050
+            reverse_proxy 11.100.0.2:5050
           '';
         };
         "taskyruiz.duckdns.org" = {

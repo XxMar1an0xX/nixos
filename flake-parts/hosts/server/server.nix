@@ -9,6 +9,9 @@
 
       self.nixosModules.sops
       self.nixosModules.invidious
+      self.nixosModules.searxng
+      self.nixosModules.vikunja
+
       self.nixosModules.caddy
 
       self.diskoConfigurations.server

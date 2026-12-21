@@ -71,6 +71,19 @@
 
     system.stateVersion = "26.05"; # Did you read the comment?
 
+    #NOTE: idk if neccesary (para las cosas en containers)
+    networking.nat = {
+      enable = true;
+      internalInterfaces = [
+        "ve-+"
+      ];
+      externalInterface = "enp6s0";
+    };
+    networking.nameservers = [
+      "1.1.1.1"
+      "8.8.8.8"
+    ];
+
     #NOTE: reemplazo por hardware nix
     boot.initrd.availableKernelModules = ["xhci_pci" "ehci_pci" "ahci" "sd_mod"];
     boot.initrd.kernelModules = [];
