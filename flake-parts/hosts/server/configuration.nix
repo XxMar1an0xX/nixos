@@ -10,9 +10,10 @@
     ...
   }: {
     environment.systemPackages = with pkgs; [
-      yazi
+      # yazi
       vim
       htop
+      btop
       fastfetch
     ];
 
