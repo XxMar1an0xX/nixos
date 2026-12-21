@@ -8,7 +8,7 @@
     lib,
     ...
   }: {
-    containers.searxng = {
+    containers.vikunja = {
       forwardPorts = [
         {
           protocol = "tcp";
