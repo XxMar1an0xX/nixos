@@ -20,6 +20,7 @@
     networking = {
       networkmanager.enable = true;
       hostName = "server";
+      firewall.checkReversePath = "loose";
     };
     #NOTE: openssh
     services.openssh = {
