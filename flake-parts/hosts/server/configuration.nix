@@ -15,6 +15,7 @@
       htop
       btop
       fastfetch
+      ethtool
     ];
 
     networking = {
