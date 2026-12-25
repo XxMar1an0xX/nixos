@@ -45,7 +45,7 @@
         };
         "ruizflix.duckdns.org" = {
           extraConfig = ''
-            reverse_proxy 13.100.0.2:8888
+            reverse_proxy 13.100.0.2:8096
           '';
         };
         #NOTE: esto es exclusivo de laptop
