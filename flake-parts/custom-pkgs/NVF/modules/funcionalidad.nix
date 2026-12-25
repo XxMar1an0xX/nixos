@@ -188,6 +188,7 @@
         #NOTE: seleccionar iconos
         icon-picker.enable = true;
         # diffview-nvim.enable = true;
+        yazi-nvim.enable = true;
 
         motion = {
           #NOTE: hop tiene potencial per o aun no
