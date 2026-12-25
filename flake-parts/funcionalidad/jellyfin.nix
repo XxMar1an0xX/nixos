@@ -22,7 +22,7 @@
       ];
 
       config = {
-        modules = [
+        imports = [
           inputs.nixflix.nixosModules.default
         ];
         nixflix = {
