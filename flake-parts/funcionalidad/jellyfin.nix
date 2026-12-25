@@ -34,10 +34,11 @@
             enable = true;
             network.internalHttpPort = 8888;
             # apiKey = {_secret = config.sops.secrets."jellyfin/api_key".path;};
-            # users.admin = {
-            #   policy.isAdministrator = true;
-            #   password = {_secret = config.sops.secrets."jellyfin/admin_password".path;};
-            # };
+            users.admin = {
+              policy.isAdministrator = true;
+              # password = {_secret = config.sops.secrets."jellyfin/admin_password".path;};
+              password = "hola";
+            };
           };
         };
         system.stateVersion = "26.11";
