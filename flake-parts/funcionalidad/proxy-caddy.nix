@@ -43,11 +43,11 @@
             reverse_proxy 12.100.0.2:3456
           '';
         };
-        # "rustdeskruiz.duckdns.org" = {
-        #   extraConfig = ''
-        #     reverse_proxy 127.0.0.1:21117
-        #   '';
-        # };
+        "ruizflix.duckdns.org" = {
+          extraConfig = ''
+            reverse_proxy 13.100.0.2:8888
+          '';
+        };
         #NOTE: esto es exclusivo de laptop
         # "148.222.222.148" = {
         #   extraConfig = ''
