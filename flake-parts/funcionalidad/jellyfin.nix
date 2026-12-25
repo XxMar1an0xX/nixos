@@ -34,6 +34,8 @@
             enable = true;
             network.internalHttpPort = 8888;
             # apiKey = {_secret = config.sops.secrets."jellyfin/api_key".path;};
+            apiKey = "986b51f035ac2c36e0a753c3f73de0c7
+";
             users.admin = {
               policy.isAdministrator = true;
               # password = {_secret = config.sops.secrets."jellyfin/admin_password".path;};
