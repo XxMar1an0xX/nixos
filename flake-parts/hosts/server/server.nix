@@ -11,6 +11,7 @@
       self.nixosModules.invidious
       self.nixosModules.searxng
       self.nixosModules.vikunja
+      self.nixosModules.jellyfin
 
       self.nixosModules.caddy
 
