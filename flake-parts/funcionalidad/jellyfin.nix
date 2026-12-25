@@ -3,12 +3,51 @@
   inputs,
   ...
 }: {
-  flake.nixosModules.jellyfin = {pkgs, ...}: {
+  flake.nixosModules.jellyfin = {config, ...}: {
+    containers.jellyfin = {
+      forwardPorts = [
+        {
+          protocol = "tcp";
+          hostPort = 8888;
+          containerPort = 8888;
+        }
+      ];
+      autoStart = true;
+      privateNetwork = true;
+      restartIfChanged = true;
+      hostAddress = "13.100.0.1";
+      localAddress = "13.100.0.2";
+      extraFlags = [
+        "--system-call-filter=bpf"
+      ];
+
+      config = {
+        modules = [
+          self.nixflix.nixosModules.default
+        ];
+        nixflix = {
+          enable = true;
+          mediaDir = "/data/media";
+          stateDir = "/data/.state";
+          postgres.enable = true;
+          jellyfin = {
+            enable = true;
+            network.internalHttpPort = 8888;
+            # apiKey = {_secret = config.sops.secrets."jellyfin/api_key".path;};
+            # users.admin = {
+            #   policy.isAdministrator = true;
+            #   password = {_secret = config.sops.secrets."jellyfin/admin_password".path;};
+            # };
+          };
+        };
+        system.stateVersion = "26.11";
+      };
+    };
     #NOTE: jellyfin local host
     # http://localhost:8096/
-    services.jellyfin = {
-      enable = true;
-      openFirewall = true;
-    };
+    # services.jellyfin = {
+    #   enable = true;
+    #   openFirewall = true;
+    # };
   };
 }
