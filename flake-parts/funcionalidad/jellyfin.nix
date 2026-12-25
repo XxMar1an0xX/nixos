@@ -8,8 +8,8 @@
       forwardPorts = [
         {
           protocol = "tcp";
-          hostPort = 8888;
-          containerPort = 8888;
+          hostPort = 8000;
+          containerPort = 8000;
         }
       ];
       autoStart = true;
@@ -32,7 +32,7 @@
           postgres.enable = true;
           jellyfin = {
             enable = true;
-            network.internalHttpPort = 8888;
+            network.internalHttpPort = 8000;
             # apiKey = {_secret = config.sops.secrets."jellyfin/api_key".path;};
             apiKey = "986b51f035ac2c36e0a753c3f73de0c7";
             users.admin = {
