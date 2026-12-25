@@ -3,7 +3,7 @@
   inputs,
   ...
 }: {
-  flake.nixosModules.jellyfin = {config, ...}: {
+  flake.nixosModules.jellyfin = {...}: {
     containers.jellyfin = {
       forwardPorts = [
         {
