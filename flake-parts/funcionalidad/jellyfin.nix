@@ -23,7 +23,7 @@
 
       config = {
         modules = [
-          self.nixflix.nixosModules.default
+          inputs.nixflix.nixosModules.default
         ];
         nixflix = {
           enable = true;

@@ -169,8 +169,7 @@
     #NOTE: Jellyfin nixos managed (nixflix)
     nixflix = {
       url = "github:kiriwalawren/nixflix";
-      inputs
-.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
