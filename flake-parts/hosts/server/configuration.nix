@@ -42,6 +42,7 @@
       packages = with pkgs; [
         tree
       ];
+      # openssh.authorizedKeys = [];
     };
     security.sudo.wheelNeedsPassword = true;
     services.xserver.enable = false;
@@ -86,6 +87,49 @@
       "1.1.1.1"
       "8.8.8.8"
     ];
+
+    #NOTE: Actualizar ip publica de duckdns cuando cambie
+    systemd.services.duckdns = {
+      description = "Update DuckDNS dynamic IP";
+
+      serviceConfig = {
+        Type = "oneshot";
+        EnvironmentFile = "/etc/duckdns/duckdns.env";
+
+        ExecStart = pkgs.writeShellScript "duckdns-update" ''
+          set -eu
+
+          response=$(${pkgs.curl}/bin/curl \
+            --fail \
+            --silent \
+            --show-error \
+            --get \
+            --data-urlencode "domains=$DOMAIN" \
+            --data-urlencode "token=$TOKEN" \
+            --data-urlencode "verbose=true" \
+            https://www.duckdns.org/update)
+
+          echo "$response"
+
+          if ! echo "$response" | ${pkgs.gnugrep}/bin/grep -q '^OK$'; then
+            echo "DuckDNS update failed"
+            exit 1
+          fi
+        '';
+      };
+    };
+
+    systemd.timers.duckdns = {
+      description = "Update DuckDNS every 5 minutes";
+
+      wantedBy = ["timers.target"];
+
+      timerConfig = {
+        OnBootSec = "1min";
+        OnUnitActiveSec = "5min";
+        Unit = "duckdns.service";
+      };
+    };
 
     #NOTE: reemplazo por hardware nix
     boot.initrd.availableKernelModules = ["xhci_pci" "ehci_pci" "ahci" "sd_mod"];
