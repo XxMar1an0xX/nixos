@@ -104,8 +104,8 @@
             --silent \
             --show-error \
             --get \
-            --data-urlencode "domains=$DOMAIN" \
-            --data-urlencode "token=$TOKEN" \
+            --data-urlencode "domains=ruizprueba.duckdns.org" \
+            --data-urlencode "token=14cc6bfd-ea80-4988-ac6d-38745022ad8b" \
             --data-urlencode "verbose=true" \
             https://www.duckdns.org/update)
 
