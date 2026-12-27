@@ -98,7 +98,7 @@
         EnvironmentFile = "${config.sops.secrets.duckdns.path}";
 
         ExecStart = pkgs.writeShellScript "duckdns-update" ''
-          response= ${lib.getExe pkgs.curl} 'https://www.duckdns.org/update?domains=invidiousruiz,ruizflix,searchruiz,taskyruiz&token=$TOKEN'
+          response=$(${lib.getExe pkgs.curl} 'https://www.duckdns.org/update?domains=invidiousruiz,ruizflix,searchruiz,taskyruiz&token=$TOKEN')
           echo "$TOKEN"
           echo "$response"
           if [[ "$response" == "KO" ]]; then
