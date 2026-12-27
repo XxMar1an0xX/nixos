@@ -56,6 +56,9 @@
         "invidious/companion_key" = {
           owner = "ruiz";
         };
+        "duckdns" = {
+          owner = "ruiz";
+        };
       };
       templates."invidious-extra.json".content = builtins.toJSON {
         invidious_companion_key =

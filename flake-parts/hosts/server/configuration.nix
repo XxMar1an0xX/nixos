@@ -94,26 +94,14 @@
 
       serviceConfig = {
         Type = "oneshot";
-        EnvironmentFile = "/etc/duckdns/duckdns.env";
+        #TODO: make it be able to compile sopsless
+        EnvironmentFile = "${config.sops.secrets.duckdns.path}";
 
         ExecStart = pkgs.writeShellScript "duckdns-update" ''
-          set -eu
-
-          response=$(${pkgs.curl}/bin/curl \
-            --fail \
-            --silent \
-            --show-error \
-            --get \
-            --data-urlencode "domains=ruizprueba.duckdns.org" \
-            --data-urlencode "token=14cc6bfd-ea80-4988-ac6d-38745022ad8b" \
-            --data-urlencode "verbose=true" \
-            https://www.duckdns.org/update)
-
-          echo "$response"
-
-          if ! echo "$response" | ${pkgs.gnugrep}/bin/grep -q '^OK$'; then
-            echo "DuckDNS update failed"
-            exit 1
+          response= ${lib.getExe pkgs.curl} 'https://www.duckdns.org/update?domains=invidiousruiz,ruizflix,searchruiz,taskyruiz&token=$TOKEN'
+          if [[$response=="KO"]]; then
+                echo "Error con Duckdns"
+                exit 1
           fi
         '';
       };
