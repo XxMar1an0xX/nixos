@@ -99,7 +99,7 @@
 
         ExecStart = pkgs.writeShellScript "duckdns-update" ''
           response=$(${lib.getExe pkgs.curl} 'https://www.duckdns.org/update?domains=invidiousruiz,ruizflix,searchruiz,taskyruiz&token=$TOKEN')
-          echo 'https://www.duckdns.org/update?domains=invidiousruiz,ruizflix,searchruiz,taskyruiz&token=$TOKEN'
+          echo "https://www.duckdns.org/update?domains=invidiousruiz,ruizflix,searchruiz,taskyruiz&token=$TOKEN"
           echo "${lib.getExe pkgs.curl}"
           if [[ "$response" == "KO" ]]; then
                 echo "Error con Duckdns"
