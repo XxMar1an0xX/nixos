@@ -103,6 +103,7 @@
                 echo "Error con Duckdns"
                 exit 1
           fi
+          echo "Funciono correctamente"
         '';
       };
     };
