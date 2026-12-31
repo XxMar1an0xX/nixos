@@ -51,6 +51,7 @@
         system.stateVersion = "26.11";
       };
     };
+    systemd.services."container@jellyfin".unitConfig.RequiresMountsFor = "/var/lib/nixos-containers/jellyfin";
     #NOTE: jellyfin local host
     # http://localhost:8096/
     # services.jellyfin = {
