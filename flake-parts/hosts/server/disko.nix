@@ -58,7 +58,7 @@
               content = {
                 type = "filesystem";
                 format = "ext4";
-                mountpoint = "/var/lib/nixos-containers/jellyfin";
+                mountpoint = "/var/lib/nixos-containers/jellyfin/data/media";
               };
             };
           };
